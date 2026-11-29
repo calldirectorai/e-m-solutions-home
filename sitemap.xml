@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://calldirectorai.github.io/e-m-solutions-home/</loc>
-    <lastmod>2026-11-29T18:38:26.200Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
+  <url><loc>https://goemsolutions.com/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/projects/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/about/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/contact/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/hvac/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/electrical/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/plumbing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/mep-engineering/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/service-areas/montgomery-county-md/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/service-areas/prince-georges-county-md/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/service-areas/washington-dc/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://goemsolutions.com/service-areas/northern-virginia/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
