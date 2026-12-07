@@ -54,11 +54,17 @@
 </form>
 </div></section>
 <script>
-(function(){var f=document.getElementById('lead'),m=document.getElementById('lead-msg'),t0=Date.now(),busy=false,U="https://app.calldirector.ai/api/webhooks/flow/10275/837766f7c9ce90a0defd15d466b3d39ce8838e1e523e7461bb6633ae79979686";
+(function(){var f=document.getElementById('lead'),m=document.getElementById('lead-msg'),t0=Date.now(),busy=false,human=false,U="https://app.calldirector.ai/api/webhooks/flow/10275/837766f7c9ce90a0defd15d466b3d39ce8838e1e523e7461bb6633ae79979686";
+['pointerdown','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(e.isTrusted)human=true},{capture:true,passive:true})});
 f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;m.className='form-msg';
 if(!f.checkValidity()){f.reportValidity();return}
-if(f.website.value||Date.now()-t0<3500){f.reset();m.textContent='Thanks! We received your request.';m.className='form-msg ok';return}
-var spam=/(https?:\/\/|www\.|\[url|seo|backlink|crypto|casino)/i;if(spam.test(f.message.value)||spam.test(f.name.value)){m.textContent='Please remove links from your message and try again.';m.className='form-msg err';return}
+var z=(f.zip.value.match(/\d{5}/)||[''])[0],zp=+z.slice(0,3);
+if(!z||zp<200||zp>246){m.textContent='We serve Maryland, Washington DC and Northern Virginia. Please enter the ZIP code of the property that needs service.';m.className='form-msg err';f.zip.focus();return}
+var ph=f.phone.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+if(!/^[2-9]\d{2}[2-9]\d{6}$/.test(ph)){m.textContent='Please enter a 10-digit phone number we can call you back on.';m.className='form-msg err';f.phone.focus();return}
+var txt=f.message.value+' '+f.name.value,pitch=/(proposal discussion|business proposal|partnership proposal|guest post|link building|web ?(site)? ?(design|development) (service|agency|compan)|virtual assistant|lead generation|outsourc|page one of google|first page of google|rank (your|higher)|digital marketing|social media marketing|app development|we (offer|provide|specialize in)|our (agency|company|team) (offers?|provides?|can)|i would like to inquire about arranging)/i;
+if(f.website.value||Date.now()-t0<3500||!human||navigator.webdriver===true||pitch.test(txt)||/[\d@]/.test(f.name.value)){f.reset();t0=Date.now();m.textContent='Thanks! We received your request.';m.className='form-msg ok';return}
+var spam=/(https?:\/\/|www\.|\[url|\bseo\b|backlink|crypto|casino)/i;if(spam.test(txt)){m.textContent='Please remove links from your message and try again.';m.className='form-msg err';return}
 busy=true;var d={contactName:f.name.value.trim(),contactEmail:f.email.value.trim(),contactPhone:f.phone.value.trim(),data:{service:f.service.value,zip:f.zip.value.trim(),message:f.message.value.trim(),page:location.href}};
 fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;f.reset();t0=Date.now();m.textContent='Thanks! Your request is in. We will reply within one business day.';m.className='form-msg ok'})
 .catch(function(){m.innerHTML='Something went wrong. Please call <a href="tel:+12403014900">(240) 301-4900</a>.';m.className='form-msg err'}).finally(function(){busy=false});});})();
